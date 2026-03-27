@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML File Preview | 𝗠𝗔𝗫 𝗧𝗘𝗖𝗛</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      border: 3px dashed #38bdf8;
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      background: rgba(255,255,255,0.05);
+    }
+    .box h1 { font-size: 22px; margin-bottom: 10px; }
+    .box p { font-size: 14px; opacity: 0.8; margin-bottom: 20px; }input[type=file] {
+  display: inline-block;
+  padding: 10px;
+  background: #38bdf8;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+iframe {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  background: #fff;
+  display: none;
+  z-index: 10;
+}
+
+.exit-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 20;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: none;
+}
+    
+  
+  </style>
+</head>
+<body>  <div class="box" id="selectBox">
+    <h1>🚀 𝕄𝔸𝕏 𝕋𝔼ℂℍ</h1>
+  <p>𝗦𝗲𝗹𝗲𝗰𝘁 𝘆𝗼𝘂𝗿 𝗵𝘁𝗺𝗹 𝗳𝗶𝗹𝗲 👇</p>
+  <p>Designed by ᔕᕼEᑎ ᗪEᐯ</p>
+    <input type="file" id="fileInput" accept=".html" />
+  </div>  <iframe id="preview"></iframe>  <script>
+    const input = document.getElementById('fileInput');
+    const iframe = document.getElementById('preview');
+    const box = document.getElementById('selectBox');
+
+    let lastTap = 0;
+
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (!file || !file.name.endsWith('.html')) {
+        alert('Please select a valid HTML file');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        iframe.srcdoc = reader.result;
+        iframe.style.display = 'block';
+        box.style.display = 'none';
+      };
+      reader.readAsText(file);
+    });
+
+    // Double tap to exit preview (mobile friendly)
+    iframe.addEventListener('touchend', function () {
+      const currentTime = new Date().getTime();
+      const tapLength = currentTime - lastTap;
+
+      if (tapLength < 300 && tapLength > 0) {
+        // Double tap detected
+        iframe.style.display = 'none';
+        box.style.display = 'block';
+        iframe.srcdoc = '';
+        input.value = '';
+      }
+
+      lastTap = currentTime;
+    });
+
+    // Also support double click for PC
+    iframe.addEventListener('dblclick', function () {
+      iframe.style.display = 'none';
+      box.style.display = 'block';
+      iframe.srcdoc = '';
+      input.value = '';
+    });
+
+  
+  </script></body>
+  <footer></footer>
+</html>
